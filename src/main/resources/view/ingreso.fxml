@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.proyectoboti.controlador.IngresoController">
+    <children>
+        <Label text="Ingreso de mercadería">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        <GridPane hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+                <ColumnConstraints minWidth="90.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Producto" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbProductoIngreso" maxWidth="1.7976931348623157E308" prefWidth="160.0" promptText="Seleccione un producto" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Stock actual" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <Label fx:id="lblStockActual" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                <Label text="Cantidad a ingresar" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Spinner fx:id="spnCantidadIngreso" editable="true" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Proveedor" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <TextField fx:id="txtProveedor" promptText="Nombre del proveedor" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            </children>
+        </GridPane>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="btnRegistrarIngreso" text="Registrar ingreso" />
+                <Button fx:id="btnLimpiarIngreso" text="Limpiar" />
+            </children>
+        </HBox>
+        <Label text="Últimos ingresos">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <TableView fx:id="tblIngresos" prefHeight="200.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colIngresoFecha" prefWidth="110.0" text="Fecha" />
+                <TableColumn fx:id="colIngresoProducto" prefWidth="200.0" text="Producto" />
+                <TableColumn fx:id="colIngresoCantidad" prefWidth="80.0" text="Cantidad" />
+                <TableColumn fx:id="colIngresoProveedor" prefWidth="150.0" text="Proveedor" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </children>
+</VBox>
