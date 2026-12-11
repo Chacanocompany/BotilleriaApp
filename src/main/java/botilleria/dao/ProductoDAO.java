@@ -52,42 +52,6 @@ public class ProductoDAO {
         return null;
     }
 
-    public List<Producto> buscarPorNombre(String texto) {
-        List<Producto> lista = new ArrayList<>();
-        String sql = SELECT_BASE + "WHERE p.activo = TRUE AND p.nombre LIKE ? ORDER BY p.nombre";
-
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setString(1, "%" + texto + "%");
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    lista.add(crearProductoDesdeFila(rs));
-                }
-            }
-        } catch (SQLException e) {
-            System.out.println("Error al buscar productos: " + e.getMessage());
-        }
-        return lista;
-    }
-
-    public List<Producto> listarStockBajo() {
-        List<Producto> lista = new ArrayList<>();
-        String sql = SELECT_BASE + "WHERE p.activo = TRUE AND p.stock <= p.stock_minimo ORDER BY p.stock";
-
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                lista.add(crearProductoDesdeFila(rs));
-            }
-        } catch (SQLException e) {
-            System.out.println("Error al listar stock bajo: " + e.getMessage());
-        }
-        return lista;
-    }
-
     public boolean insertar(Producto p) {
         String sql = "INSERT INTO producto (codigo, nombre, id_categoria, precio_compra, "
                 + "precio_venta, stock, stock_minimo) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -149,38 +113,6 @@ public class ProductoDAO {
         }
     }
 
-    public boolean sumarStock(int idProducto, int cantidad) {
-        String sql = "UPDATE producto SET stock = stock + ? WHERE id_producto = ?";
-
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, cantidad);
-            ps.setInt(2, idProducto);
-            return ps.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            System.out.println("Error al sumar stock: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public boolean descontarStock(int idProducto, int cantidad) {
-        String sql = "UPDATE producto SET stock = stock - ? WHERE id_producto = ? AND stock >= ?";
-
-        try (Connection con = ConexionBD.obtenerConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, cantidad);
-            ps.setInt(2, idProducto);
-            ps.setInt(3, cantidad);
-            return ps.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            System.out.println("Error al descontar stock: " + e.getMessage());
-            return false;
-        }
-    }
 
     private Producto crearProductoDesdeFila(ResultSet rs) throws SQLException {
         Producto p = new Producto();

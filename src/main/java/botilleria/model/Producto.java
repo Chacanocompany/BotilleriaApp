@@ -15,12 +15,12 @@ public abstract class Producto {
 
     public abstract String getTipo();
 
-    public abstract double getTasaImpuestoAdicional();
-
     public abstract boolean requiereMayoriaEdad();
 
-    public int calcularImpuestoAdicional() {
-        return (int) Math.round(precioVenta * getTasaImpuestoAdicional());
+    public abstract double getPorcentajeDescuento();
+
+    public int getPrecioFinal() {
+        return (int) Math.round(precioVenta - precioVenta * getPorcentajeDescuento());
     }
 
     public String getDescripcion() {
