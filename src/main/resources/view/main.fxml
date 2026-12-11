@@ -26,7 +26,7 @@
                 <Separator />
                 <Button fx:id="btnVenta" maxWidth="1.7976931348623157E308" prefHeight="45.0" text="Registrar venta" />
                 <Button fx:id="btnInventario" maxWidth="1.7976931348623157E308" prefHeight="45.0" text="Inventario de productos" />
-                <Button fx:id="btnIngreso" maxWidth="1.7976931348623157E308" prefHeight="45.0" text="Ingreso de mercadería" />
+<!--                <Button fx:id="btnIngreso" maxWidth="1.7976931348623157E308" prefHeight="45.0" text="Ingreso de mercadería" />-->
                 <Button fx:id="btnHistorial" maxWidth="1.7976931348623157E308" prefHeight="45.0" text="Historial de ventas" />
                 <Region VBox.vgrow="ALWAYS" />
                 <Separator />
