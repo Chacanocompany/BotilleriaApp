@@ -1,6 +1,8 @@
 package botilleria.dao;
 
 import botilleria.conexion.ConexionBD;
+import botilleria.model.BebidaAlcoholica;
+import botilleria.model.BebidaSinAlcohol;
 import botilleria.model.Producto;
 
 import java.sql.Connection;
@@ -14,7 +16,8 @@ public class ProductoDAO {
 
     private static final String SELECT_BASE =
             "SELECT p.id_producto, p.codigo, p.nombre, p.id_categoria, c.nombre AS categoria, "
-                    + "p.precio_compra, p.precio_venta, p.stock, p.stock_minimo, p.activo "
+                    + "p.precio_compra, p.precio_venta, p.stock, p.stock_minimo, p.activo, "
+                    + "p.tipo, p.grado_alcoholico, p.volumen_ml "
                     + "FROM producto p JOIN categoria c ON c.id_categoria = p.id_categoria ";
 
     public List<Producto> listar() {
@@ -115,7 +118,18 @@ public class ProductoDAO {
 
 
     private Producto crearProductoDesdeFila(ResultSet rs) throws SQLException {
-        Producto p = new Producto();
+        Producto p;
+        String tipo = rs.getString("tipo");
+
+        if (tipo.equals("ALCOHOL")) {
+            BebidaAlcoholica alcohol = new BebidaAlcoholica();
+            alcohol.setGradoAlcoholico(rs.getDouble("grado_alcoholico"));
+            p = alcohol;
+        } else {
+            BebidaSinAlcohol bebida = new BebidaSinAlcohol();
+            bebida.setVolumenMl(rs.getInt("volumen_ml"));
+            p = bebida;
+        }
         p.setIdProducto(rs.getInt("id_producto"));
         p.setCodigo(rs.getString("codigo"));
         p.setNombre(rs.getString("nombre"));

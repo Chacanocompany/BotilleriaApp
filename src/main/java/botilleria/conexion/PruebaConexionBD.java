@@ -1,14 +1,19 @@
 package botilleria.conexion;
 
+import botilleria.dao.ProductoDAO;
+import botilleria.model.Producto;
+
 import java.sql.Connection;
 import java.sql.SQLException;
 
 public class PruebaConexionBD {
     public static void main(String[] args) {
-        try (Connection con = ConexionBD.obtenerConexion()) {
-            System.out.println("Conexión exitosa a: " + con.getCatalog());
-        } catch (SQLException e) {
-            System.out.println("Error al conectar: " + e.getMessage());
+        ProductoDAO dao = new ProductoDAO();
+        for (Producto p : dao.listar()) {
+            System.out.println(p.getClass().getSimpleName() + " | "
+                    + p.getDescripcion() + " | $" + p.getPrecioVenta()
+                    + " → $" + p.getPrecioFinal()
+                    + " | carnet: " + p.requiereMayoriaEdad());
         }
     }
 }

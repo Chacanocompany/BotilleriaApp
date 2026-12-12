@@ -2,7 +2,8 @@ package botilleria.model;
 
 public class BebidaSinAlcohol extends Producto {
 
-    private boolean altoEnAzucar;
+    private int volumenMl;
+
 
     @Override
     public String getTipo() {
@@ -10,8 +11,14 @@ public class BebidaSinAlcohol extends Producto {
     }
 
     @Override
-    public double getTasaImpuestoAdicional() {
-        return altoEnAzucar ? 0.18 : 0.10;
+    public double getPorcentajeDescuento() {
+        if (volumenMl >=2000 ) {
+            return 0.15;
+        } else if (volumenMl >=1500 ) {
+            return 0.10;
+        } else {
+            return 0.0;
+        }
     }
 
     @Override
@@ -20,10 +27,14 @@ public class BebidaSinAlcohol extends Producto {
     }
 
     @Override
-    public String getDescripcion() {
-        return super.getDescripcion() + (altoEnAzucar ? " [ALTO EN AZÚCAR]" : "");
+    public String getDescripcion() {return super.getDescripcion() + " (" + volumenMl + " ml)";
     }
 
-    public boolean isAltoEnAzucar() { return altoEnAzucar; }
-    public void setAltoEnAzucar(boolean altoEnAzucar) { this.altoEnAzucar = altoEnAzucar; }
+    public int getVolumenMl() {
+        return volumenMl;
+    }
+
+    public void setVolumenMl(int volumenMl) {
+        this.volumenMl = volumenMl;
+    }
 }
