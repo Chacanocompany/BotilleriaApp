@@ -55,7 +55,7 @@ public abstract class Producto {
 
     public int getPrecioCompra() { return precioCompra; }
     public void setPrecioCompra(int precioCompra) {
-        if (precioVenta <= 0) {
+        if (precioCompra <= 0) {
             throw new  DatosInvalidosException("El precio de venta debe ser mayor a 0.");
         }
 
