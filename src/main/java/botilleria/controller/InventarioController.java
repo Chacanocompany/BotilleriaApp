@@ -206,12 +206,11 @@ public class InventarioController {
 
     // Cada categoría crea su subtipo de Producto
     private Producto construirProducto(int id, String nombre, int precio, int stock, Categoria categoria) {
-        private Producto construirProducto(int id, String nombre, int precio, int stock, Categoria categoria) {
-            return switch (categoria.getNombre()) {
-                case "Cerveza", "Vino", "Destilado" -> new BebidaAlcoholica(id, nombre, precio, stock, categoria);
-                default -> new BebidaSinAlcohol(id, nombre, precio, stock, categoria);
-            };
-        }
+        return switch (categoria.getNombre()) {
+            case "Cerveza", "Vino", "Destilado" -> new BebidaAlcoholica(id, nombre, precio, stock, categoria);
+            default -> new BebidaSinAlcohol(id, nombre, precio, stock, categoria);
+        };
+    }
 
     private void alerta(Alert.AlertType tipo, String mensaje) {
         new Alert(tipo, mensaje).showAndWait();

@@ -11,9 +11,9 @@ public class BebidaAlcoholica extends Producto {
 
     @Override
     public double getPorcentajeDescuento() {
-        if (gradoAlcoholico < 10) {
+        if (this.gradoAlcoholico < 10) {
             return 0.05;
-        } else if (gradoAlcoholico <= 20) {
+        } else if (this.gradoAlcoholico <= 20) {
             return 0.10;
         } else {
             return 0.0;

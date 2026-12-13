@@ -1,5 +1,7 @@
 package botilleria.model;
 
+import botilleria.exception.DatosInvalidosException;
+
 public abstract class Producto {
 
     private int idProducto;
@@ -52,7 +54,13 @@ public abstract class Producto {
     public void setNombreCategoria(String nombreCategoria) { this.nombreCategoria = nombreCategoria; }
 
     public int getPrecioCompra() { return precioCompra; }
-    public void setPrecioCompra(int precioCompra) { this.precioCompra = precioCompra; }
+    public void setPrecioCompra(int precioCompra) {
+        if (precioVenta <= 0) {
+            throw new  DatosInvalidosException("El precio de venta debe ser mayor a 0.");
+        }
+
+        this.precioCompra = precioCompra;
+    }
 
     public int getPrecioVenta() { return precioVenta; }
     public void setPrecioVenta(int precioVenta) { this.precioVenta = precioVenta; }
@@ -79,3 +87,4 @@ public abstract class Producto {
         return getDescripcion();
     }
 }
+
