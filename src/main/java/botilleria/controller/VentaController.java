@@ -61,7 +61,7 @@ public class VentaController {
         colCarritoProducto.setCellValueFactory(c ->
                 new SimpleStringProperty(c.getValue().getProducto().getNombre()));
         colCarritoPrecio.setCellValueFactory(c ->
-                new SimpleIntegerProperty(c.getValue().getProducto().getPrecio()).asObject());
+                new SimpleIntegerProperty(c.getValue().getProducto().getPrecioVenta()).asObject());
         colCarritoCantidad.setCellValueFactory(c ->
                 new SimpleIntegerProperty(c.getValue().getCantidad()).asObject());
         colCarritoSubtotal.setCellValueFactory(c ->
@@ -96,7 +96,7 @@ public class VentaController {
         int indice = -1;
         int cantidadActual = 0;
         for (int i = 0; i < carrito.size(); i++) {
-            if (carrito.get(i).getProducto().getId() == producto.getId()) {
+            if (carrito.get(i).getProducto().getId() == producto.getIdProducto()) {
                 indice = i;
                 cantidadActual = carrito.get(i).getCantidad();
                 break;
