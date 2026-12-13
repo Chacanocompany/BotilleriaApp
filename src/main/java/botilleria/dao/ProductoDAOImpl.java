@@ -20,6 +20,7 @@ public class ProductoDAOImpl implements ProductoDAO {
                     + "p.tipo, p.grado_alcoholico, p.volumen_ml "
                     + "FROM producto p JOIN categoria c ON c.id_categoria = p.id_categoria ";
 
+    @Override
     public List<Producto> listar() {
         List<Producto> lista = new ArrayList<>();
         String sql = SELECT_BASE + "WHERE p.activo = TRUE ORDER BY p.nombre";
@@ -37,6 +38,7 @@ public class ProductoDAOImpl implements ProductoDAO {
         return lista;
     }
 
+    @Override
     public Producto buscarPorCodigo(String codigo) {
         String sql = SELECT_BASE + "WHERE p.codigo = ? AND p.activo = TRUE";
 
@@ -55,6 +57,7 @@ public class ProductoDAOImpl implements ProductoDAO {
         return null;
     }
 
+    @Override
     public boolean insertar(Producto p) {
         String sql = "INSERT INTO producto (codigo, nombre, id_categoria, precio_compra, "
                 + "precio_venta, stock, stock_minimo, tipo, grado_alcoholico, volumen_ml) "
@@ -81,6 +84,7 @@ public class ProductoDAOImpl implements ProductoDAO {
         }
     }
 
+    @Override
     public boolean actualizar(Producto p) {
         String sql = "UPDATE producto SET codigo = ?, nombre = ?, id_categoria = ?, "
                 + "precio_compra = ?, precio_venta = ?, stock = ?, stock_minimo = ?, "
@@ -109,6 +113,7 @@ public class ProductoDAOImpl implements ProductoDAO {
         }
     }
 
+    @Override
     public boolean eliminar(int idProducto) {
         String sql = "UPDATE producto SET activo = FALSE WHERE id_producto = ?";
 
