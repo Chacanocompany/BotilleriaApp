@@ -1,8 +1,5 @@
 package botilleria.conexion;
 
-import botilleria.dao.ProductoDAO;
-import botilleria.model.Producto;
-
 import java.sql.Connection;
 import java.sql.SQLException;
 
