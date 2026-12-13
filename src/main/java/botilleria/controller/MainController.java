@@ -14,7 +14,7 @@
         @FXML private StackPane contenedor;
         @FXML private Button btnVenta;
         @FXML private Button btnInventario;
-        @FXML private Button btnIngreso;
+        //@FXML private Button btnIngreso;
         @FXML private Button btnHistorial;
         @FXML private Button btnSalir;
 
