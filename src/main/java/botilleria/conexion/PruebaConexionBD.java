@@ -8,12 +8,10 @@ import java.sql.SQLException;
 
 public class PruebaConexionBD {
     public static void main(String[] args) {
-        ProductoDAO dao = new ProductoDAO();
-        for (Producto p : dao.listar()) {
-            System.out.println(p.getClass().getSimpleName() + " | "
-                    + p.getDescripcion() + " | $" + p.getPrecioVenta()
-                    + " → $" + p.getPrecioFinal()
-                    + " | carnet: " + p.requiereMayoriaEdad());
+        try (Connection conexion = ConexionBD.obtenerConexion()){
+            System.out.println("Conexión Exitosa a MySQL");
+        }catch (SQLException e){
+            System.out.printf("Error de Conexión: " + e.getMessage());
         }
     }
 }
