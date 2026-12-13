@@ -12,6 +12,7 @@ public abstract class Producto {
     private int stock;
     private int stockMinimo;
     private boolean activo = true;
+    private int volumenMl;
 
     public abstract String getTipo();
 
@@ -21,6 +22,10 @@ public abstract class Producto {
 
     public int getPrecioFinal() {
         return (int) Math.round(precioVenta - precioVenta * getPorcentajeDescuento());
+    }
+
+    public double getGradoAlcoholico() {
+        return 0;
     }
 
     public String getDescripcion() {
@@ -60,6 +65,14 @@ public abstract class Producto {
 
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
+
+    public int getVolumenMl() {
+        return volumenMl;
+    }
+
+    public void setVolumenMl(int volumenMl) {
+        this.volumenMl = volumenMl;
+    }
 
     @Override
     public String toString() {

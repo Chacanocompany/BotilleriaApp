@@ -30,7 +30,9 @@ public class BebidaAlcoholica extends Producto {
         return super.getDescripcion() + " (" + gradoAlcoholico + "°)";
     }
 
+    @Override
     public double getGradoAlcoholico() { return gradoAlcoholico; }
+
     public void setGradoAlcoholico(double gradoAlcoholico) { this.gradoAlcoholico = gradoAlcoholico; }
 
 }

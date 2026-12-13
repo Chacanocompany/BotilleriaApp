@@ -57,7 +57,8 @@ public class ProductoDAO {
 
     public boolean insertar(Producto p) {
         String sql = "INSERT INTO producto (codigo, nombre, id_categoria, precio_compra, "
-                + "precio_venta, stock, stock_minimo) VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "precio_venta, stock, stock_minimo, tipo, grado_alcoholico, volumen_ml) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = ConexionBD.obtenerConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -69,6 +70,9 @@ public class ProductoDAO {
             ps.setInt(5, p.getPrecioVenta());
             ps.setInt(6, p.getStock());
             ps.setInt(7, p.getStockMinimo());
+            ps.setString(8, p.getTipo());
+            ps.setDouble(9, p.getGradoAlcoholico());
+            ps.setInt(10, p.getVolumenMl());
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -79,7 +83,8 @@ public class ProductoDAO {
 
     public boolean actualizar(Producto p) {
         String sql = "UPDATE producto SET codigo = ?, nombre = ?, id_categoria = ?, "
-                + "precio_compra = ?, precio_venta = ?, stock = ?, stock_minimo = ? "
+                + "precio_compra = ?, precio_venta = ?, stock = ?, stock_minimo = ?, "
+                + "tipo = ?, grado_alcoholico = ?, volumen_ml = ? "
                 + "WHERE id_producto = ?";
 
         try (Connection con = ConexionBD.obtenerConexion();
@@ -92,7 +97,10 @@ public class ProductoDAO {
             ps.setInt(5, p.getPrecioVenta());
             ps.setInt(6, p.getStock());
             ps.setInt(7, p.getStockMinimo());
-            ps.setInt(8, p.getIdProducto());
+            ps.setString(8, p.getTipo());
+            ps.setDouble(9, p.getGradoAlcoholico());
+            ps.setInt(10, p.getVolumenMl());
+            ps.setInt(11, p.getIdProducto());
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -121,15 +129,16 @@ public class ProductoDAO {
         Producto p;
         String tipo = rs.getString("tipo");
 
+
         if (tipo.equals("ALCOHOL")) {
             BebidaAlcoholica alcohol = new BebidaAlcoholica();
             alcohol.setGradoAlcoholico(rs.getDouble("grado_alcoholico"));
             p = alcohol;
         } else {
             BebidaSinAlcohol bebida = new BebidaSinAlcohol();
-            bebida.setVolumenMl(rs.getInt("volumen_ml"));
             p = bebida;
         }
+        p.setVolumenMl(rs.getInt("volumen_ml"));
         p.setIdProducto(rs.getInt("id_producto"));
         p.setCodigo(rs.getString("codigo"));
         p.setNombre(rs.getString("nombre"));
