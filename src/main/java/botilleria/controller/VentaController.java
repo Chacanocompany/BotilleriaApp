@@ -92,7 +92,6 @@ public class VentaController {
             return;
         }
 
-        // Si el producto ya está en el carrito, se suma a esa fila
         int indice = -1;
         int cantidadActual = 0;
         for (int i = 0; i < carrito.size(); i++) {
@@ -135,7 +134,7 @@ public class VentaController {
         int descuento = 0;
         for (DetalleVenta d : carrito) {
             subtotal += d.getSubtotal();
-            descuento += d.getDescuento(); // polimorfismo: cada subtipo calcula distinto
+            descuento += d.getDescuento();
         }
         lblSubtotal.setText("Subtotal: $" + clp.format(subtotal));
         lblDescuento.setText("Descuento: $" + clp.format(descuento));
@@ -157,10 +156,10 @@ public class VentaController {
         abrirBoleta(venta);
         carrito.clear();
         actualizarTotales();
-        cargarProductos(); // refresca el stock
+        cargarProductos();
     }
 
-    // Vista secundaria: ventana modal que recibe la venta
+
     private void abrirBoleta(Venta venta) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/boleta.fxml"));

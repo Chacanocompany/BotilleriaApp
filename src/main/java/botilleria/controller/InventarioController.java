@@ -64,7 +64,7 @@ public class InventarioController {
         colPrecio.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getPrecioVenta()).asObject());
         colStock.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getStock()).asObject());
 
-        // Filtro en vivo: la lista se filtra mientras se escribe
+
         filtrados = new FilteredList<>(productos, p -> true);
         SortedList<Producto> ordenados = new SortedList<>(filtrados);
         ordenados.comparatorProperty().bind(tblProductos.comparatorProperty());
@@ -185,7 +185,7 @@ public class InventarioController {
         tblProductos.getSelectionModel().clearSelection();
     }
 
-    // Valida el formulario y construye el producto; devuelve null si algo está mal
+
     private Producto leerFormulario(int id) {
         String nombre = txtNombre.getText().trim();
         Categoria categoria = cmbCategoria.getValue();
