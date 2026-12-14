@@ -42,6 +42,10 @@ public class InventarioController {
     @FXML private ComboBox<Categoria> cmbCategoria;
     @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
+    @FXML private TextField txtCodigo;
+    @FXML private TextField txtPrecioCompra;
+    @FXML private TextField txtVolumen;
+    @FXML private TextField txtGrado;
     @FXML private Button btnAgregar;
     @FXML private Button btnActualizar;
     @FXML private Button btnEliminar;
@@ -69,6 +73,8 @@ public class InventarioController {
         btnBuscar.setOnAction(e -> aplicarFiltro());
 
         cmbCategoria.setItems(FXCollections.observableArrayList(categoriaRepo.listar()));
+        cmbCategoria.valueProperty().addListener((obs, anterior, cat) ->
+                txtGrado.setDisable(cat != null && !esAlcoholica(cat)));
 
         tblProductos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, p) -> {
             if (p != null) {
@@ -98,6 +104,10 @@ public class InventarioController {
         txtNombre.setText(p.getNombre());
         txtPrecio.setText(String.valueOf(p.getPrecioVenta()));
         txtStock.setText(String.valueOf(p.getStock()));
+        txtCodigo.setText(p.getCodigo());
+        txtPrecioCompra.setText(String.valueOf(p.getPrecioCompra()));
+        txtVolumen.setText(String.valueOf(p.getVolumenMl()));
+        txtGrado.setText(p.requiereMayoriaEdad() ? String.valueOf(p.getGradoAlcoholico()) : "");
         for (Categoria c : cmbCategoria.getItems()) {
             if (c.getId() == p.getIdCategoria()) {
                 cmbCategoria.setValue(c);
@@ -167,6 +177,10 @@ public class InventarioController {
         txtNombre.clear();
         txtPrecio.clear();
         txtStock.clear();
+        txtCodigo.clear();
+        txtPrecioCompra.clear();
+        txtVolumen.clear();
+        txtGrado.clear();
         cmbCategoria.setValue(null);
         tblProductos.getSelectionModel().clearSelection();
     }
@@ -175,6 +189,20 @@ public class InventarioController {
     private Producto leerFormulario(int id) {
         String nombre = txtNombre.getText().trim();
         Categoria categoria = cmbCategoria.getValue();
+
+        String codigo = txtCodigo.getText().trim().toUpperCase();
+        if (codigo.isEmpty()) {
+            alerta(Alert.AlertType.WARNING, "Ingrese el código del producto (ej: CER-003).");
+            return null;
+        }
+        for (Producto otro : productos) {
+            if (otro.getCodigo().equalsIgnoreCase(codigo) && otro.getIdProducto() != id) {
+                alerta(Alert.AlertType.WARNING, "Ya existe un producto con el código " + codigo + ".");
+                return null;
+            }
+        }
+
+
         if (nombre.isEmpty()) {
             alerta(Alert.AlertType.WARNING, "Ingrese el nombre del producto.");
             return null;
@@ -185,30 +213,62 @@ public class InventarioController {
         }
         int precio;
         int stock;
+        int precioCompra;
+        int volumen;
         try {
             precio = Integer.parseInt(txtPrecio.getText().trim());
             stock = Integer.parseInt(txtStock.getText().trim());
+            precioCompra = Integer.parseInt(txtPrecioCompra.getText().trim());
+            volumen = Integer.parseInt(txtVolumen.getText().trim());
         } catch (NumberFormatException ex) {
-            alerta(Alert.AlertType.WARNING, "Precio y stock deben ser números enteros.");
+            alerta(Alert.AlertType.WARNING, "Precio, precio de compra, stock y volumen deben ser números enteros.");
             return null;
         }
+
         if (precio <= 0) {
             alerta(Alert.AlertType.WARNING, "El precio debe ser mayor a 0.");
             return null;
         }
         if (stock < 0) {
             alerta(Alert.AlertType.WARNING, "El stock no puede ser negativo.");
+
             return null;
         }
+        if (precioCompra <= 0 || precioCompra > precio) {
+            alerta(Alert.AlertType.WARNING, "El precio de compra debe ser mayor a 0 y no superar el precio de venta.");
+            return null;
+        }
+        if (volumen <= 0) {
+            alerta(Alert.AlertType.WARNING, "El volumen debe ser mayor a 0 (en ml, ej: 470).");
+            return null;
+        }
+        double grado = 0;
+        if (esAlcoholica(categoria)) {
+            try {
+                grado = Double.parseDouble(txtGrado.getText().trim().replace(',', '.'));
+            } catch (NumberFormatException ex) {
+                alerta(Alert.AlertType.WARNING, "El grado alcohólico debe ser un número (ej: 4.5).");
+                return null;
+            }
+            if (grado <= 0 || grado > 100) {
+                alerta(Alert.AlertType.WARNING, "El grado alcohólico debe estar entre 0 y 100.");
+                return null;
+            }
+        }
         return construirProducto(id, nombre, precio, stock, categoria);
+
     }
 
-    // Cada categoría crea su subtipo de Producto
-    private Producto construirProducto(int id, String nombre, int precio, int stock, Categoria categoria) {
+
+
+    private Producto construirProducto(int id, String codigo, String nombre, int precio, int precioCompra,
+                                               int stock, int volumen, double grado, Categoria categoria) {
         Producto p;
-        String cat = categoria.getNombre();
-        if (cat.equals("Cerveza") || cat.equals("Vino") || cat.equals("Destilado")) {
-            p = new BebidaAlcoholica();
+
+        if (esAlcoholica(categoria)) {
+            BebidaAlcoholica alcohol = new BebidaAlcoholica();
+            alcohol.setGradoAlcoholico(grado);
+            p = alcohol;
         } else {
             p = new BebidaSinAlcohol();
         }
@@ -218,8 +278,27 @@ public class InventarioController {
         p.setStock(stock);
         p.setIdCategoria(categoria.getId());
         p.setNombreCategoria(categoria.getNombre());
+        p.setCodigo(codigo);
+        p.setPrecioCompra(precioCompra);
+        p.setVolumenMl(volumen);
+        p.setStockMinimo(stockMinimoDe(id));
         return p;
     }
+
+    private boolean esAlcoholica(Categoria categoria) {
+        String nombre = categoria.getNombre();
+        return nombre.equals("Cerveza") || nombre.equals("Vino") || nombre.equals("Destilado");
+    }
+
+    private int stockMinimoDe(int id) {
+        for (Producto original : productos) {
+            if (original.getIdProducto() == id) {
+                return original.getStockMinimo();
+            }
+        }
+        return 5;
+    }
+
 
     private void alerta(Alert.AlertType tipo, String mensaje) {
         new Alert(tipo, mensaje).showAndWait();
