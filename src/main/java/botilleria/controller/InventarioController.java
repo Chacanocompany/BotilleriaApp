@@ -3,12 +3,12 @@ package botilleria.controller;
 import java.util.Optional;
 
 import botilleria.exception.RepositorioException;
+import botilleria.model.BebidaAlcoholica;
 import botilleria.model.BebidaSinAlcohol;
 import botilleria.model.Categoria;
-import botilleria.model.Cerveza;
-import botilleria.model.Destilado;
+
 import botilleria.model.Producto;
-import botilleria.model.Vino;
+
 import botilleria.repository.CategoriaRepository;
 import botilleria.repository.ProductoRepository;
 import botilleria.repository.Repositorios;
@@ -54,11 +54,10 @@ public class InventarioController {
 
     @FXML
     public void initialize() {
-        colId.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getId()).asObject());
+        colId.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getIdProducto()).asObject());
         colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
-        colCategoria.setCellValueFactory(c ->
-                new SimpleStringProperty(c.getValue().getCategoria().getNombre()));
-        colPrecio.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getPrecio()).asObject());
+        colCategoria.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombreCategoria()));
+        colPrecio.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getPrecioVenta()).asObject());
         colStock.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getStock()).asObject());
 
         // Filtro en vivo: la lista se filtra mientras se escribe
@@ -95,12 +94,12 @@ public class InventarioController {
     }
 
     private void mostrarEnFormulario(Producto p) {
-        txtId.setText(String.valueOf(p.getId()));
+        txtId.setText(String.valueOf(p.getIdProducto()));
         txtNombre.setText(p.getNombre());
-        txtPrecio.setText(String.valueOf(p.getPrecio()));
+        txtPrecio.setText(String.valueOf(p.getPrecioVenta()));
         txtStock.setText(String.valueOf(p.getStock()));
         for (Categoria c : cmbCategoria.getItems()) {
-            if (c.getId() == p.getCategoria().getId()) {
+            if (c.getId() == p.getIdCategoria()) {
                 cmbCategoria.setValue(c);
                 break;
             }
@@ -154,7 +153,7 @@ public class InventarioController {
             return;
         }
         try {
-            productoRepo.eliminar(seleccionado.getId());
+            productoRepo.eliminar(seleccionado.getIdProducto());
         } catch (RepositorioException ex) {
             alerta(Alert.AlertType.ERROR, ex.getMessage());
             return;
@@ -206,10 +205,20 @@ public class InventarioController {
 
     // Cada categoría crea su subtipo de Producto
     private Producto construirProducto(int id, String nombre, int precio, int stock, Categoria categoria) {
-        return switch (categoria.getNombre()) {
-            case "Cerveza", "Vino", "Destilado" -> new BebidaAlcoholica(id, nombre, precio, stock, categoria);
-            default -> new BebidaSinAlcohol(id, nombre, precio, stock, categoria);
-        };
+        Producto p;
+        String cat = categoria.getNombre();
+        if (cat.equals("Cerveza") || cat.equals("Vino") || cat.equals("Destilado")) {
+            p = new BebidaAlcoholica();
+        } else {
+            p = new BebidaSinAlcohol();
+        }
+        p.setIdProducto(id);
+        p.setNombre(nombre);
+        p.setPrecioVenta(precio);
+        p.setStock(stock);
+        p.setIdCategoria(categoria.getId());
+        p.setNombreCategoria(categoria.getNombre());
+        return p;
     }
 
     private void alerta(Alert.AlertType tipo, String mensaje) {
