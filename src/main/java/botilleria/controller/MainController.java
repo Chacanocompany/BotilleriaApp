@@ -26,7 +26,6 @@
             btnHistorial.setOnAction(e -> mostrar("/view/historial.fxml"));
             btnSalir.setOnAction(e -> Platform.exit());
 
-            //mostrar("/view/main.fxml"); // vista inicial
         }
 
         private void mostrar(String ruta) {

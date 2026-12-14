@@ -47,7 +47,7 @@ public class BoletaController {
         btnCerrar.setOnAction(e -> ((Stage) btnCerrar.getScene().getWindow()).close());
     }
 
-    // Transferencia de datos desde VentaController
+
     public void setVenta(Venta venta) {
         lblNumero.setText("N° " + venta.getId());
         lblFecha.setText("Fecha: " + venta.getFecha().format(formatoFecha));
