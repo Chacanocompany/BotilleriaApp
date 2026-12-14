@@ -255,7 +255,7 @@ public class InventarioController {
                 return null;
             }
         }
-        return construirProducto(id, nombre, precio, stock, categoria);
+        return construirProducto(id, codigo, nombre, precio, precioCompra, stock, volumen, grado, categoria);
 
     }
 
